@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Bird</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <!-- Menu -->
+  <div class="menu" id="menu" style="display: flex">
+    <div class="bungkus">
+      <h1>Flappy Bird</h1>
+
+      <div class="inst">
+        <ul style="list-style: none; display: flex; flex-direction: column;">
+          <li>Press <strong>Space</strong>, <strong>↑ Arrow Up</strong>, or <strong>Click</strong> to flap</li>
+          <li>Navigate through the pipes without hitting them</li>
+          <li>Each pipe passed gives you <strong>+1 point</strong></li>
+          <li>Avoid hitting the ground, ceiling, or pipes</li>
+          <li>Press <strong>P</strong> or click <strong>Pause</strong> to pause the game</li>
+        </ul>
+      </div>
+      <div class="menu-list">
+        <h4 style="padding-bottom: 8px;">Input your name to start the game</h4>
+        <input type="text" id="player-name" placeholder="Input Name" autofocus />
+        <button class="btn-play" type="submit" id="btn-play" style="margin-top: 8px;" disabled>Play</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Board -->
+  <div class="board" id="board" style="display: none">
+    <div class="header-board">
+      <div class="score-board">
+        Score:
+        <span id="score">0</span>
+      </div>
+      <div class="title-board">FLAPPY BIRD</div>
+      <div class="high-score-board">
+        Best:
+        <span id="best-score">0</span>
+      </div>
+    </div>
+    <canvas id="canvas" width="360" height="640"></canvas>
+    <div class="pause-board">
+      <button class="btn-pause" id="btn-pause">Pause</button>
+    </div>
+  </div>
+
+  <!-- Pause Screen -->
+  <div id="pause-screen" class="screen hidden">
+    <div class="pause-box">
+      <h1>PAUSED</h1>
+      <div class="pause-buttons">
+        <button id="resume-btn" class="btn btn-primary">Resume</button>
+        <button id="quit-btn" class="btn btn-secondary">Quit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Screen -->
+  <div id="gameover-screen" class="screen hidden">
+    <div class="gameover-box">
+      <h1>Game Over!</h1>
+      <div class="final-scores">
+        <p>Your Score: <span id="final-score">0</span></p>
+        <p>High Score: <span id="high-score">0</span></p>
+        <p id="new-highscore" class="hidden">🎉 New High Score! 🎉</p>
+      </div>
+      <div class="gameover-buttons">
+        <button id="restart-btn" class="btn btn-primary">Play Again</button>
+        <button id="menu-btn" class="btn btn-secondary">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./canvas.js"></script>
+  <script src="./script.js"></script>
+</body>
+
+</html>
